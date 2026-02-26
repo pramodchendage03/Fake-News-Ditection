@@ -1,0 +1,175 @@
+﻿@page
+@model Fake_new_Detection.Pages.SubmitNewsModel
+@{
+    ViewData["Title"] = "Submit News";
+}
+
+<style>
+    body {
+        margin: 0;
+        background: #f7f6f2;
+        font-family: "Segoe UI", Georgia, serif;
+        color: #2b2b2b;
+    }
+
+    .page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 15px;
+    }
+
+    .editor-box {
+        width: 100%;
+        max-width: 760px;
+        background: #ffffff;
+        padding: 38px 36px;
+        border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(0,0,0,0.08);
+        border-left: 6px solid #6fa8a1;
+    }
+
+        .editor-box h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .editor-box .subtitle {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #6b6b6b;
+            line-height: 1.7;
+        }
+
+    .divider {
+        height: 1px;
+        background: #e3e3e3;
+        margin: 24px 0 28px;
+    }
+
+    .field {
+        margin-bottom: 22px;
+    }
+
+        .field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: 1px solid #cfcfcf;
+            background: #fafafa;
+            line-height: 1.7;
+        }
+
+        .field textarea {
+            min-height: 220px;
+            resize: vertical;
+        }
+
+            .field input:focus,
+            .field textarea:focus {
+                outline: none;
+                border-color: #6fa8a1;
+                background: #ffffff;
+                box-shadow: 0 0 0 2px rgba(111,168,161,0.15);
+            }
+
+    .tip {
+        font-size: 13px;
+        color: #777;
+        margin-top: 6px;
+    }
+
+    .submit-btn {
+        padding: 12px 30px;
+        background: #6fa8a1;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+        .submit-btn:hover {
+            background: #5a968f;
+        }
+
+    .success {
+        margin-top: 20px;
+        padding: 12px;
+        background: #e6f3f1;
+        color: #1f6f66;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .error {
+        margin-top: 20px;
+        padding: 12px;
+        background: #fbe9e7;
+        color: #b23b2a;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+    }
+</style>
+
+<div class="page">
+    <div class="editor-box">
+        <h1>Submit News</h1>
+        <p class="subtitle">
+            Write responsibly. Facts build trust.<br />
+            Clear words help detect the truth.
+        </p>
+
+        <div class="divider"></div>
+
+        <form method="post">
+            <div class="field">
+                <label>News Title</label>
+                <input asp-for="Title"
+                       placeholder="Enter a factual and clear headline"
+                       required />
+            </div>
+
+            <div class="field">
+                <label>News Content</label>
+                <textarea asp-for="Content"
+                          placeholder="Write complete news details here..."
+                          required></textarea>
+                <div class="tip">
+                    Tip: Avoid exaggerated claims. Mention facts and context.
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit News
+            </button>
+        </form>
+
+        @if (Model.SuccessMessage != null)
+        {
+            <div class="success">@Model.SuccessMessage</div>
+        }
+
+        @if (Model.ErrorMessage != null)
+        {
+            <div class="error">@Model.ErrorMessage</div>
+        }
+    </div>
+</div>

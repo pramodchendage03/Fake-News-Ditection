@@ -1,0 +1,14 @@
+﻿CREATE DATABASE FakenewsDB;
+USE FakeNewsDB;
+
+CREATE TABLE Users (
+    Id INT IDENTITY PRIMARY KEY,
+    Name NVARCHAR(100),
+    Email NVARCHAR(100),
+    Password NVARCHAR(100)
+);
+
+CREATE TABLE News (
+    Id INT IDENTITY PRIMARY KEY,
+    NewsText NVARCHAR(MAX)
+);

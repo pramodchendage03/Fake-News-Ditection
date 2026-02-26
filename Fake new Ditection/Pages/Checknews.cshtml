@@ -1,0 +1,161 @@
+﻿@page
+@model Fake_new_Detection.Pages.CheckNewsModel
+@{
+    ViewData["Title"] = "Check News";
+}
+
+<style>
+    body {
+        margin: 0;
+        background: #f7f6f2;
+        font-family: "Segoe UI", Georgia, serif;
+        color: #2b2b2b;
+    }
+
+    .page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 15px;
+    }
+
+    .checker-box {
+        width: 100%;
+        max-width: 760px;
+        background: #ffffff;
+        padding: 38px 36px;
+        border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(0,0,0,0.08);
+        border-left: 6px solid #7a8fd4;
+    }
+
+        .checker-box h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+    .subtitle {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #6b6b6b;
+        line-height: 1.7;
+    }
+
+    .divider {
+        height: 1px;
+        background: #e3e3e3;
+        margin: 24px 0 28px;
+    }
+
+    .field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #444;
+    }
+
+    .field textarea {
+        width: 100%;
+        min-height: 220px;
+        padding: 14px;
+        font-size: 15px;
+        border-radius: 6px;
+        border: 1px solid #cfcfcf;
+        background: #fafafa;
+        resize: vertical;
+        line-height: 1.7;
+    }
+
+        .field textarea:focus {
+            outline: none;
+            border-color: #7a8fd4;
+            background: #ffffff;
+            box-shadow: 0 0 0 2px rgba(122,143,212,0.15);
+        }
+
+    .hint {
+        margin-top: 6px;
+        font-size: 13px;
+        color: #777;
+    }
+
+    .check-btn {
+        margin-top: 22px;
+        padding: 12px 32px;
+        background: #7a8fd4;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+        .check-btn:hover {
+            background: #657ac0;
+        }
+
+    .result-box {
+        margin-top: 28px;
+        padding: 18px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .real {
+        background: #e8f4ee;
+        color: #1f6f4a;
+        border: 1px solid #b7e0cc;
+    }
+
+    .fake {
+        background: #fdecea;
+        color: #b02a1c;
+        border: 1px solid #f5b5ae;
+    }
+</style>
+
+<div class="page">
+    <div class="checker-box">
+        <h1>Check News Authenticity</h1>
+        <p class="subtitle">
+            Paste the news content below to verify whether it appears<br />
+            reliable or potentially misleading.
+        </p>
+
+        <div class="divider"></div>
+
+        <form method="post">
+            <div class="field">
+                <label>News Content</label>
+                <textarea asp-for="NewsContent"
+                          placeholder="Paste the full news text here..."
+                          required></textarea>
+                <div class="hint">
+                    Tip: Fake news often contains offers, urgency, or unrealistic promises.
+                </div>
+            </div>
+
+            <button type="submit" class="check-btn">
+                Check News
+            </button>
+        </form>
+
+        @if (Model.Result != null)
+        {
+            if (Model.Result.Contains("FAKE"))
+            {
+                <div class="result-box fake">@Model.Result</div>
+            }
+            else
+            {
+                <div class="result-box real">@Model.Result</div>
+            }
+        }
+    </div>
+</div>

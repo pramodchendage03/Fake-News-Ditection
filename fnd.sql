@@ -1,0 +1,5 @@
+﻿CREATE TABLE News (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Title NVARCHAR(200),
+    Content NVARCHAR(MAX)
+);
